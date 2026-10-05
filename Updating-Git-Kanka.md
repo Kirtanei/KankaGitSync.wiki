@@ -1,6 +1,6 @@
 # Updating Git Kanka
 
-Use the installed tool to download the latest stable package from the private GitHub Releases page:
+Use the installed tool to download the latest stable package from the GitHub Releases page:
 
 ```sh
 git kanka update
