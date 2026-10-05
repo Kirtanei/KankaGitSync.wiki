@@ -4,7 +4,7 @@ Kanka Git Sync records a Kanka campaign in a Git repository. Kanka remains avail
 
 > **Status:** v0.1 is not certified for a production campaign. Test it with a disposable campaign and complete the [acceptance checks](Disposable-Campaign-Acceptance) before relying on it.
 
-> **AI disclosure:** This documentation was produced with AI assistance. Verify operational claims against the current release, `git kanka help`, and the linked source.
+> **AI transparency:** This project and its documentation are developed with AI assistance. Human review remains required for code, configuration, operational decisions, and campaign changes. Verify operational claims against the current release, `git kanka help`, and the linked source.
 
 ## Start here
 
