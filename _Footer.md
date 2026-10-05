@@ -1,0 +1,1 @@
+Documentation produced with AI assistance. Check `git kanka help` and the current source before acting on a command. Git Kanka v0.1 remains unverified against a live production campaign. [Repository](https://github.com/Kirtanei/KankaGitSync) · [Kanka API](https://app.kanka.io/api-docs/1.0/setup)
