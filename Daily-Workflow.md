@@ -22,6 +22,6 @@ git kanka plan
 git kanka push
 ```
 
-Do not publish from a dirty working tree. `plan` and `push` read the full campaign first. `push` refuses to write while `kanka/live` contains remote work that `main` does not include.
+Do not publish from a dirty working tree. `plan` and `push` read the full campaign first. `push` refuses to write while `kanka/live` contains remote work that `main` does not include. Use a campaign administrator token with visibility of every managed resource and coordinate an editing pause while publishing: Kanka writes affect live data and has no documented conditional-write API.
 
 If Kanka and Git changed the same prose or privacy setting, resolve the conflict deliberately. Read [Remote Changes and Pull](Remote-Changes-and-Pull) before forcing a manual Git resolution.

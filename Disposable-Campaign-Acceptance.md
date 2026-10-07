@@ -1,17 +1,12 @@
 # Disposable Campaign Acceptance
 
-Run these checks in a disposable campaign before production use. Record the tool version, Kanka role, campaign capabilities, API shapes, and results.
+Run this matrix with a disposable campaign, campaign administrator token, separate player account, and an editing pause during writes. Record sanitized Kanka/API observations, tool/Windows/Git versions, and pass/fail evidence.
 
-1. Create representative entities: character, location, organisation, tag, private content, player-editable content, properties, posts, relations, references, raw HTML, and unsupported metadata.
-2. Initialize and import. Confirm `main` and `kanka/live` match. Validate and plan; require zero mutations.
-3. Make a player Kanka edit. Fetch it, inspect the resulting Git data, and confirm `push` is blocked until integration.
-4. Repeat with a GM edit made directly in Kanka.
-5. Commit a local prose change, plan it, push it, fetch again, and require a zero-write plan.
-6. Repeat publication checks for tags, a property, a post, and a relation. Inspect privacy directly in Kanka.
-7. Create two published local entities with references to each other. Confirm mappings, references, and a zero-write second plan.
-8. Remove a local file and record a tombstone. Confirm no Kanka deletion is attempted.
-9. Test non-overlapping structured local/remote edits and competing prose edits. Confirm the first merges and the second conflicts.
-10. Interrupt a write in a disposable campaign. Reconcile actual state before acknowledging recovery.
-11. Inspect Git history, logs, and files for token leakage without printing token values.
+1. Prove zero-write initial import, zero-change plan, and repeated fetch.
+2. Exercise owner and player UI edits; both must reach `kanka/live` and block push until review.
+3. Round-trip managed entities, tags, properties, posts, relations, privacy, cross-references, and circular references.
+4. Prove unmanaged fields and permissions remain unchanged.
+5. Prove non-overlapping merges, competing-edit conflicts, privacy conflicts, and explicit tombstone acknowledgement.
+6. Use a forwarding HTTPS proxy that drops a successful update and create response; prove durable intent, refetch recovery, no blind replay, and manual reconciliation.
 
-Any failure involving preservation, privacy, or zero-change verification blocks production use. See the full [acceptance record](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/acceptance.md).
+Any preservation, zero-change, recovery, or verification failure blocks the release. See the repository [release certification checklist](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/release-certification.md).

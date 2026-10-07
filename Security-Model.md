@@ -12,6 +12,7 @@ Git Kanka treats campaign content, credentials, remote JSON, YAML, Git paths, an
 | Git | No shell execution; explicit argument lists; temporary index for generated branch commits; compare-and-swap ref updates. |
 | Publication | Full fetch before push; integration block; explicit privacy acknowledgement; minimal field patches; post-write verification. |
 | Recovery | Durable intentions record uncertain writes; no blind automatic replay. |
+| Installer supply chain | Versioned installers have a SHA-256 manifest and GitHub provenance attestations; they remain unsigned and can be blocked by Windows policy. |
 
 Known boundary: Kanka does not provide a documented conditional-write API. The tool rereads before each write and verifies after it, but a human edit can still race in the interval. Coordinate an editing pause before publication.
 

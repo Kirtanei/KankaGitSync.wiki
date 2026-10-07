@@ -1,6 +1,6 @@
 # Troubleshooting and Recovery
 
-Start with the error message. It is intentionally sanitized and does not print token values or HTTP response bodies.
+Start with the error message. It is intentionally sanitized and does not print token values or HTTP response bodies. For an installer update, download the replacement from GitHub Releases, compare its SHA-256 with the release manifest, and run `gh attestation verify` before installation; `git kanka update` prints the same manual-update instructions for installer deployments.
 
 ```mermaid
 flowchart TD

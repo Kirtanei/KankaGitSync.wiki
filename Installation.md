@@ -1,29 +1,27 @@
 # Installation
 
-Install Git Kanka as a .NET global tool. You need Git and the .NET 10 SDK on `PATH`.
+Git Kanka 1.0 supports Windows 10 22H2 or later with Git for Windows 2.44 or later on `PATH`. Choose the self-contained `win-x64` or `win-arm64` installer from [GitHub Releases](https://github.com/Kirtanei/KankaGitSync/releases). It does not require the .NET SDK and does not bundle Git.
 
-## Install a checked-out build
+## Verify and install
 
-Use this when developing the tool or before a GitHub Release exists.
+Installers are unsigned, so SmartScreen or enterprise policy can block them. Download only from Releases, compare the installer hash with the release checksum manifest, and verify provenance before executing:
+
+```powershell
+Get-FileHash .\KankaGitSync-<version>-win-<architecture>-Setup.exe -Algorithm SHA256
+gh attestation verify .\KankaGitSync-<version>-win-<architecture>-Setup.exe --repo Kirtanei/KankaGitSync
+```
+
+An attestation proves GitHub Actions build provenance; it does not make an unsigned installer trusted by Windows. The per-user installer adds its application directory to `PATH` and opens the setup wizard. Open a new terminal before running `git kanka help`.
+
+## Global-tool route
+
+The public .NET global-tool route remains supported for users who need it. It requires the .NET 10 SDK and Git on `PATH`:
 
 ```sh
-dotnet restore --locked-mode
-dotnet build -c Release --no-restore
-dotnet test -c Release --no-build -p:CollectCoverage=true -p:CoverletOutputFormat=teamcity -p:Threshold=80 -p:ThresholdType=line -p:ThresholdStat=total
-dotnet pack src/KankaGitSync -c Release --no-build -o artifacts/packages
-dotnet tool install --global --add-source ./artifacts/packages KankaGitSync
+dotnet tool install --global KankaGitSync
 git kanka help
 ```
 
-Git invokes the installed `git-kanka` tool when you type `git kanka`. Use `git kanka help`, not `git kanka --help`; Git reserves the latter form for manual pages.
+For development from a checkout, build and pack to `artifacts/packages`, then install with `dotnet tool install --global --add-source ./artifacts/packages KankaGitSync`.
 
-## Prerequisites
-
-- Git with access to your world repository.
-- .NET 10 SDK for local builds and installation.
-- A Kanka personal API token for Kanka reads and writes.
-- A GitHub token only when using the webhook queue or self-update.
-
-The tool does not contact Kanka during installation. Do not install it inside the world repository unless that repository is deliberately also the tool source.
-
-Next: [Updating Git Kanka](Updating-Git-Kanka) or [First Campaign Import](First-Campaign-Import).
+The tool does not contact Kanka during installation. Next: [Updating Git Kanka](Updating-Git-Kanka) or [First Campaign Import](First-Campaign-Import).

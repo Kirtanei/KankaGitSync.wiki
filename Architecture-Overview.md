@@ -79,4 +79,4 @@ Rel(adapter, client, "Uses")
 Rel(push, client, "Uses")
 ```
 
-The component names above describe implemented code. Deletion execution, permission management, binary synchronization, and an inbound webhook server remain deferred.
+The component names above describe implemented code. Explicit tombstone deletion requires `--allow-delete`. Permission management, binary synchronization, and an inbound webhook server remain deferred. Kanka writes need an editing pause because the API has no documented conditional-write primitive.

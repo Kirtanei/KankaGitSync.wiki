@@ -1,24 +1,22 @@
 # Limits and Unsupported Features
 
-Git Kanka v0.1 is intentionally non-destructive. It has not completed live-campaign acceptance.
+Git Kanka 1.0 certifies a narrow synchronization core: managed entity fields, tags, properties, posts, relations, and explicitly acknowledged tombstone deletion. Certification requires the release gates in [Testing, Verification, and Releases](Testing-Verification-and-Releases).
 
-## Not sent to Kanka
+## Not write-managed
 
-- Deletions, even after `git kanka delete` records a tombstone.
-- Permission changes.
+- Permissions.
 - Binary assets and external-file contents.
-- Unsupported entity modules and type-specific fields outside the managed schema.
+- Detailed type/module fields outside the managed schema.
+- Unknown modules and fields.
 
-## Preserved but not authored
-
-Raw API snapshots under `.kanka/remote/` retain observed unsupported fields and related data. The tool does not treat their absence from `world/` as deletion intent.
+Raw API snapshots under `.kanka/remote/` preserve observed unsupported fields. Absence from `world/` is never deletion intent.
 
 ## Operational limits
 
-- Kanka reads are paginated rather than atomic snapshots.
-- The API does not provide a documented conditional-write primitive. The tool rereads before writes and verifies afterward, but an edit can still race between those steps.
-- Visibility depends on the token’s campaign role. Missing access can resemble missing content.
-- Polling attribution is only a last-observed editor, not a complete authorship history.
-- A webhook is a notification. Use full fetches to recover from missed notifications.
+- A campaign administrator token must be able to see every managed resource. Visibility depends on the token role; missing access can resemble missing content.
+- Kanka writes affect live data. Kanka provides no documented conditional-write primitive, so coordinate an editing pause for each publication.
+- Fetches are paginated rather than atomic snapshots; polling attribution is only a last-observed editor.
+- Webhooks are notifications, not a source of truth. Use full fetches to recover from missed notifications.
+- Deletes require a committed tombstone and `git kanka push --allow-delete`.
 
-Use an editing pause during publication, a disposable campaign during acceptance, and Git review before every push. The complete technical record is in the [architecture document](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/architecture.md).
+Read the [architecture record](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/architecture.md) for the technical limits.

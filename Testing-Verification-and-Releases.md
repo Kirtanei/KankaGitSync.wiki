@@ -1,26 +1,21 @@
 # Testing, Verification, and Releases
 
-Run these checks from the tool source repository:
+Run from the source repository:
 
 ```sh
 dotnet restore --locked-mode
 dotnet format --no-restore --verify-no-changes
 dotnet build -c Release --no-restore
 dotnet test -c Release --no-build -p:CollectCoverage=true -p:CoverletOutputFormat=teamcity -p:Threshold=80 -p:ThresholdType=line -p:ThresholdStat=total
-dotnet pack src/KankaGitSync -c Release --no-build -o artifacts/packages
 ```
 
-Coverage remains console-only. Temporary packages and test repositories belong under ignored `artifacts/`.
+Coverage remains console-only. Temporary output belongs under ignored `artifacts/`.
 
-## Release flow
+## 1.0 release flow
 
-1. Update `<Version>` in `src/KankaGitSync/KankaGitSync.csproj`.
-2. Run the checks above and commit the release candidate.
-3. Push `main`.
-4. Create and push the matching immutable tag, such as `v0.1.6`.
-5. GitHub Actions reruns formatting, build, tests, coverage, package creation, and tag/version validation.
-6. The release workflow attaches the `.nupkg` to the private GitHub Release.
+1. Commit the intended version and create `v1.0.0-rc.1` from the final candidate commit.
+2. The tag-triggered Windows workflow reruns all quality gates, packages the global tool, builds self-contained x64 and Arm64 installers, emits one SHA-256 manifest, creates provenance attestations, and attaches the assets and verification instructions to the release.
+3. Verify downloaded RC assets with `Get-FileHash` and `gh attestation verify`; perform the disposable-campaign and clean-VM gates below.
+4. Create `v1.0.0` only after every certification row passes; rerun the workflow and both smoke matrices for that final tag.
 
-Do not rewrite a failed release tag. Correct the issue, increment the version, and create a new tag.
-
-The latest local verification record belongs in the repository [verification document](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/verification.md). Passing fixture tests does not replace [live acceptance](Disposable-Campaign-Acceptance).
+Never rewrite a failed release tag. Correct the issue, increment the version, and tag a new candidate. The complete release checklist is [release certification](https://github.com/Kirtanei/KankaGitSync/blob/main/docs/release-certification.md).
